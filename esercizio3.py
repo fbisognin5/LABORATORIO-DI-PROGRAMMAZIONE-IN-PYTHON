@@ -171,60 +171,59 @@ def f_punto_6(nome_ricevuto):
         print(messaggio)
 
     
-#main
 
+#main
 
 #punto 6 nel main
 #creo un oggetto ArgumentParser e lo assegno alla variable "parser"
-parser =  argparse.ArgumentParser()
-parser.add_argument('-n','--nome',help='stampa il messaggio per il nome passato come argomento')
+#parser =  argparse.ArgumentParser()
+#parser.add_argument('-n','--nome',help='stampa il messaggio per il nome passato come argomento')
 #faccio il parsing degli argomenti, leggo cioè gli argomenti del terminale
-args = parser.parse_args()
-nome = args.nome
+#args = parser.parse_args()
+#nome = args.nome
 
 #controllo su come scriviamo il nome
-if nome in rubrica:
-    f_punto_6(nome)
-else:
-    print('Attenzione! Il nome richiesto non è in rubrica. Riprovare')
+#if nome in rubrica:
+#    f_punto_6(nome)
+#else:
+#    print('Attenzione! Il nome richiesto non è in rubrica. Riprovare, controllando eventualmente le maiuscole')
 
 
 #punto 7 per eseguire tutti i punti precedenti (dall' 1 al 5)
 
 #creo un oggetto ArgumentParser e lo assegno alla variable "parser"
-#parser =  argparse.ArgumentParser()
+parser =  argparse.ArgumentParser()
 #aggiungo tutti i possibili comandi che l'utente può passare in input da linea di comando
-#parser.add_argument('-p1','--lista_completa', action = 'store_true', help = 'Esegue il punto 1')
-#parser.add_argument('-p2','--lista_ordinata_2', action = 'store_true', help = 'Esegue il punto 2')
-#parser.add_argument('-p3','--lista_ordinata_3', action = 'store_true', help = 'Esegue il punto 3' )
-#parser.add_argument('-p4','--nomi', action = 'store_true', help = 'Esegue il punto 4')
-#parser.add_argument('-c','--chiave', help = 'Esegue il punto 5')
+parser.add_argument('-p1','--lista_completa', action = 'store_true', help = 'Esegue il punto 1')
+parser.add_argument('-p2','--lista_ordinata_2', action = 'store_true', help = 'Esegue il punto 2')
+parser.add_argument('-p3','--lista_ordinata_3', action = 'store_true', help = 'Esegue il punto 3' )
+parser.add_argument('-p4','--nomi', action = 'store_true', help = 'Esegue il punto 4')
+parser.add_argument('-c','--chiave', help = 'Esegue il punto 5')
 
-#args = parser.parse_args()
+args = parser.parse_args()
 
 #aggiungo questo controllo per evitare che non venga scritto nulla
-#if len(sys.argv) == 1:
+if len(sys.argv) == 1:
     print("Digitare qualcosa dopo il nome del programma, altrimenti non succederà nulla!")
 
 #asssegno a delle variabili
-#esecuzione_p1 = args.lista_completa
-#esecuzione_p2 = args.lista_ordinata_2
-#esecuzione_p3 = args.lista_ordinata_3
-#esecuzione_p4 = args.nomi
-#chiave_p5 = args.chiave
+esecuzione_p1 = args.lista_completa
+esecuzione_p2 = args.lista_ordinata_2
+esecuzione_p3 = args.lista_ordinata_3
+esecuzione_p4 = args.nomi
+chiave_p5 = args.chiave
 
-
-
-#if esecuzione_p1:
-#    f_punto_1()
-#if esecuzione_p2:
-#    f_punto_2_1()
-#if esecuzione_p3:
-#    f_punto_3()
-#if esecuzione_p4:
-#    f_punto_4()
-#if chiave_p5:
-#    f_punto_5(chiave_p5)
+#serie di if per controllare cosa viene passato dall' utente come input da linea di comando
+if esecuzione_p1:
+    f_punto_1()
+if esecuzione_p2:
+    f_punto_2_1()
+if esecuzione_p3:
+    f_punto_3()
+if esecuzione_p4:
+    f_punto_4()
+if chiave_p5:
+    f_punto_5(chiave_p5)
 
 
 

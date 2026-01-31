@@ -85,15 +85,21 @@ else:
 
 
 #punto 4 per la sostituzione delle parole
-#Uso il metodo .replace() per le stringhe  --> per non usare il metodo replace, si potrebbe scomporre parola per parola, modificando opportunamente il testo originale aggiungendo uno spazio tra punteggiatura e parola, e inserirlo in una lista, utilizzando poi però il metodo .join()
-parole_da_sostituire = ['Day', 'day', 'Water', 'water', 'About', 'about']
+#Scompongo parola per parola il testo originale, modificandolo opportunamente aggiungendo uno spazio 
+#tra punteggiatura e parola. Inizializzo poi la lista con le parole che devo sostituire
 
-testo_cambiato = testo
-for parola in parole_da_sostituire:
-    #rimpiazzo le parole volute
-    testo_cambiato = testo.replace(parola, 'PYTHON')
+testo_nuovo = testo
+parole_da_cambiare = ['Day', 'day', 'Water', 'water', 'About', 'about']
 
-print(f'\nRISULTATO PUNTO 4: il testo opportunamente modificato è \n {testo_cambiato}')
+for parola in parole_da_cambiare:
+    testo_nuovo = testo_nuovo.replace(parola, "PYTHON")
+
+print(testo_nuovo)
+
+
+    
+
+#print(f'\nRISULTATO PUNTO 4: il testo opportunamente modificato è \n {testo_cambiato}')
 
 
 
@@ -169,7 +175,7 @@ lista_strofe = []
 strofa = ''
 #costrttore_strofa non è altro che la lista in cui ci saranno tutte le righe relative ad una strofa, che poi verrà trasformata in una stringa chiamata strofa
 costruttore_strofa = []
-lista_punteggiatura = [',',';','.',':','!','?'] 
+lista_punteggiatura = [',',';','.',';','?','!']
 lista_sets_strofe = []
 
 #aggiungo questa riga vuota alla fine della lista righe per fare in modo che effettivamente scatti l' ultimo "elif". 
@@ -273,7 +279,7 @@ for carattere in lista_car_min:
         lista_car_min_mod.append(carattere)
 
 conteggio_no_speciali = {}
-#imposto il ciclo for come prima
+#imposto il ciclo for come prima, con lista_car_min "lista_caratteri_minuscoli_modificati"
 for carattere in lista_car_min_mod:
     #istruzione qualora il carattere sia già nel dizionario, qui includo anche gli spazi!
     if carattere in conteggio_no_speciali:

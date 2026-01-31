@@ -1,6 +1,6 @@
 import sys
 import argparse
-import json
+
 
 rubrica = {
   'Paolino Paperino': {'giorno': 9,
@@ -193,6 +193,8 @@ def genera_file():
     print('Il file "rubrica.txt" è stato aggiornato')
 
 
+import json
+
 def file_json():
     #funzione per il punto 2
     with open('rubrica_file.json','w') as json_file:
@@ -273,4 +275,7 @@ def lettura_json():
 
 #genera_file()
 
-file_json()
+#file_json()
+
+lettura_json()
+
