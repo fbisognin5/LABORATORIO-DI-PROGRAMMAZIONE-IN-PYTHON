@@ -21,7 +21,7 @@ rubrica = {
 
 # punto 1 per la stampa di stringhe formattate
 def f_punto_1():
-    print('Il risultato del punto 1 è:')
+    print('Ecco il contenuto del dizionario, richiesto nel punto 1: \n')
     for nome in rubrica:
         #accedo ai sotto dizionari vedendoli come valori delle chiavi di rubrica, ossia i nomi in rubrica
         info = rubrica [nome]
@@ -57,11 +57,12 @@ def f_punto_2_1():
 
     #stampo ora i nomi corrispindenti alle età ordinate e la lista ordinata
     lista_eta_ord = []
+    print('La lista dei nomi nella rubrica, ordinati in ordine crescente di età è:')
     for coppia in lista_nomi_eta:
         lista_eta_ord.append(coppia[1])
         print(coppia[0])
     
-    print(lista_eta_ord)
+    print(f'La lista delle rispettive età è la seguente: {lista_eta_ord}')
 
 
 
@@ -114,7 +115,7 @@ def f_punto_3():
         #man mano che cambia l'indice, inserisco il valore corrispondente in posizione 0
         lista_eta_ord_mod.insert(0, lista_punto_sopra[i])
 
-    print(lista_eta_ord_mod)
+    print(f'La lista delle età, questa volta in ordine decrescente di età è: {lista_eta_ord_mod}')
 
 #punto 4 per la scrittura del messaggio personalizzato
 
@@ -137,7 +138,7 @@ def f_punto_4():
         messaggio = f'''
         {suffisso} {nome}, sei {nascita} il {dati['giorno']} di {dati['mese']} del {dati['anno']}
         e quindi a breve compirai {dati['età'] + 1} anni. Ti manderemo gli auguri a {dati['mail']}'''
-        print(messaggio)
+        print(f'Ecco il messaggio da inviare a {nome}: {messaggio} \n')
 
 
 #punto 5 sugli argomenti passati dalla linea di comando

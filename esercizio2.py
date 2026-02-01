@@ -88,13 +88,17 @@ else:
 #Scompongo parola per parola il testo originale, modificandolo opportunamente aggiungendo uno spazio 
 #tra punteggiatura e parola. Inizializzo poi la lista con le parole che devo sostituire
 
+
+
+
 testo_nuovo = testo
 parole_da_cambiare = ['Day', 'day', 'Water', 'water', 'About', 'about']
 
 for parola in parole_da_cambiare:
     testo_nuovo = testo_nuovo.replace(parola, "PYTHON")
 
-print(testo_nuovo)
+
+print(f'RISULTATO PUNTO 4: \n {testo_nuovo}')
 
 
     

@@ -185,6 +185,8 @@ def genera_file():
             valori = rubrica[persona].values()
             #ciclo su tali valori e riempio la lista creata precedentemente
             for val in valori:
+                #valori è una dict_values, quindi per sicurezza trasformo tutti i suoi elementi in stringhe 
+                #cosi da non avere problemi nel codice
                 lista_valori.append(str(val))
             # creo manualmente le stringhe che vedrò nel file di testo, ricordandomi di andare a capo
             stringa_valori = persona + ', ' + ', '.join(lista_valori) + '\n'

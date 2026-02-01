@@ -49,12 +49,12 @@ class Rubrica :
                     nome = riga_divisa[0]
 
                     info = {
-                        'giorno' : riga_divisa[1]
-                        'mese' : riga_divisa[2]
-                        'anno' : riga_divisa[3]
-                        'età' : riga_divisa[4]
-                        'sesso' : riga_divisa[5]
-                        'mail' : riga_divisa[6]
+                        'giorno' : riga_divisa[1],
+                        'mese' : riga_divisa[2],
+                        'anno' : riga_divisa[3],
+                        'età' : riga_divisa[4],
+                        'sesso' : riga_divisa[5],
+                        'mail' : riga_divisa[6],
                     }
 
                     #aggiorno ad ogni iterazione il dizionario ausiliario con nome e rispettivo dizionario
@@ -98,7 +98,7 @@ class Rubrica :
 
             #qui uso il metodo remove perchè controllo prima se tale chiave esiste o meno nella rubrica
             #se non esiste, viene saltato il comando e non rischio di ricevere un messaggio di errore
-            self.contatti[nomi].remove()
+            self.contatti[nome].pop()
             #mi basta rimuovere solo il nome, con esso vengono rimossi anche tutti i suoi dati
             print(f'Il contatto "{nome}" è stato rimosso correttamente dalla rubrica.')
 
@@ -125,7 +125,8 @@ class Rubrica :
             sotto_diz = self.contatti[nome]
 
             print(f'Le informazioni relative al contatto {nome} sono le seguenti:')
-            print(f'Sesso: {sesso} , Data di nascita: {giorno} {mese} {anno} , Età: {età} , Mail: {mail} ')
+            #qui devo per forza usare sotto_diz[] perchè le variabili non esistono al di fuori
+            print(f'Sesso: {sotto_diz[sesso]} , Data di nascita: {sotto_diz[giorno]} {sotto_diz[mese]} {sotto_diz[anno]} , Età: {sotto_diz[età]} , Mail: {sotto_diz[mail]} ')
 
             #se il nome richiesto non è tra i contatti, stampo un messaggio di errore
             else: 
@@ -141,13 +142,57 @@ class Rubrica :
         #arrivati a questo punto, la rubrica non è vuota e dunque dobbiamo introdurre
         #un controllo sul nome del file per arrivare a scegliere su quale tipo di file salvare
         else:
+            
+            #estraggo il nome dell'estensione dividendo la stringa "nome_file" ogni volta che trovo il punto, in ordine
+            #sono quindi sicuro di ottenere il nome dell'estensione selezionando il valore corrispondente all'ultimo
+            #indice della lista
             nome_estensione = nome_file.split('.')
+            
+            #controllo su json. per selezionare l'ultimo elemento della lista creata dal metodo split()
+            #considero l'ultimo elemento, indiciato da -1 (alternativamente potevo definire una variabile
+            #ausiliaria con la lunghezza della lista e poi indiciare l - 1)
             if nome_estensione[-1] == 'json':
-                with open ('nome_file', 'w') as salvataggio_json:
-                json.dump(self.contatti, salvataggio_json)
+                
+                #iniziamo il salvataggio su file json, nel modo già visto
+                with open (nome_file, 'w') as salvataggio_json:
+                    json.dump(self.contatti, salvataggio_json)
 
+            #condizione sul file di testo 
             elif nome_estensione[-1] == 'txt':
-                with open ('nome_file', w) as salvataggio_txt:
+                
+                #apro il file in scrittura come "salvataggio_txt"
+                with open (nome_file, 'w') as salvataggio_txt:
+                    
+                    #come gia fatto nell'esercizio 4, ricompongo il dizionario presente nel file in una serie di stringhe
+                    #contenenti i dati per ogni contatto in rubrica, ma "costruite" a mano
+                    #qui apro un primo ciclo sui nomi presenti in rubrica(nell'attributo dell'oggetto rubrica)
+                    for nome in self.contatti:
+                        
+                        #creo una lista vuota per ogni riga
+                        lista_riga = []
+                        
+                        #estraggo i dati "info" corrispondenti alla persona "nome" in rubrica
+                        info = self.contatti[nome].values()
+                        
+                        #ciclo su tutti i dati contenuti nella dict_values, come visto nel punto 4
+                        for dato in info:
+                            
+                            #assemblo la lista relativa a quella che sarà la riga nel mio file di testo. come già visto,
+                            #per sicurezza trasformo tutti i "dato" in stringhe
+                            lista_riga.append(str(dato))
+                       
+                        #assemblo manualmente la stringa (riga per riga) che comparirà nel file di testo
+                        stringa_riga = nome + ', ' + ', '.join(lista_riga) + '\n'
+                        
+                        #scrivo il contenuto del file 
+                        salvataggio_txt.write(stringa_riga)
+            
+            #condizione per il controllo di un' estensione diversa dalle 2 specificate
+            elif nome_estensione != 'json' and nome_estensione != 'txt':
+                print('Spiacente! Il nome non corrisponde a nessuna estensione compatibile.')
+                        
+
+
                     
 
 
