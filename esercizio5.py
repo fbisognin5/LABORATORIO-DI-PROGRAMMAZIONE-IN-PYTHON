@@ -71,7 +71,7 @@ def sol_punto_1():
     #faccio partire il timer per il tempo
     start_time = time.time()
     
-    print('Soluzione del punto 1: ')
+    print('\nSoluzione del punto 1: ')
     
     #inizio con un loop finchè non trovo 10 soluzioni
     while soluzioni < 10:
@@ -104,7 +104,7 @@ def sol_punto_1():
     #calcolo il tempo medio per trovare una soluzione al problema delle 8 regine
     tempo_medio = tempo_totale / 10
     
-    print(f'Il tempo medio per trovare una soluzione con il metodo delle permutazioni è {tempo_medio} s.')
+    print(f'\nIl tempo medio per trovare una soluzione con il metodo delle permutazioni è {tempo_medio} s.')
     
     return lista_soluzioni
 
@@ -150,7 +150,7 @@ def sol_punto_2_3():
         #alle soluzioni!   
         tentativi_effettuati = tentativi_effettuati + 1
         
-    print(f'I tentativi effettuati per trovare tutte le 92 soluzioni del problema delle 8 regine sono stati {tentativi_effettuati}')
+    print(f'\nI tentativi effettuati per trovare tutte le 92 soluzioni del problema delle 8 regine sono stati {tentativi_effettuati}')
 
     #inserisco questo return qualora mi possa servire per punti futuri
     return soluzioni_uniche
@@ -163,7 +163,7 @@ def sol_punto_4():
     #gestisco qui la scelta dell'intero n
     n = int(input('Scrivere il numero di soluzioni distinte che si desidera trovare per il problema delle 8 regine: '))
     if n > 92:
-        print('Attenzione: inserire un numero minore di 92!')
+        print('\nAttenzione: inserire un numero minore di 92!')
     #inizializzo il generatore delle permutazioni
     random_generator = random.Random()
     
@@ -214,7 +214,9 @@ def sol_punto_4():
         #introducp questa condizione per stampare solamente le soluzioni contenute piu di una volta e 
         #le volte in cui sono comparse
         if volte > 1:
-            print(f'La soluzione {soluzione} è stata trovata un totale di {volte} volte.')
+            print(f'\nLa soluzione {soluzione} è stata trovata un totale di {volte} volte.')
+        else:
+            print(f'\nLa soluzione {soluzione} è stata trovata una sola volta')
 
 
 def sol_punto_5(N):
@@ -233,7 +235,7 @@ def sol_punto_5(N):
 
     #controllo sull' N. Se N è compreso tra 0 e 3 è noto che il problema non ha soluzione
     if N in range(4):
-        print(f'Spiacente! Per N = {N}, il problema non ha soluzione. Riprovare!')
+        print(f'\nSpiacente! Per N = {N}, il problema non ha soluzione. Riprovare!')
     
     else:
         #itero finchè non trovo la prima soluzione del problema
@@ -248,7 +250,7 @@ def sol_punto_5(N):
                 #condizione di uscita dal ciclo while
                 soluzioni = soluzioni + 1
     
-        print(f'Una soluzione del problema delle 8 regine generalizzato è: {scacchiera}')
+        print(f'\nUna soluzione del problema delle 8 regine generalizzato è: {scacchiera}')
 
         return scacchiera
 
@@ -300,7 +302,7 @@ def sol_punto_6():
             #i 30 secondi, esco grazie a questa condizione, restituiendo N - 1
             if time.time() - start_time > 30:
                 
-                print(f'Il numero massimo per cui sono riuscito a trovare una soluzione in meno di 30 secondi è {N - 1}')
+                print(f'\nIl numero massimo per cui sono riuscito a trovare una soluzione in meno di 30 secondi è {N - 1}')
                 
                 #esco dalla funzione se ciò accade
                 return
@@ -413,8 +415,8 @@ def sol_punto_7():
                 #aggiorno la dimensione della lusta soluzioni uniche cosi da aggiornare la l sul ciclo while
                 l = len(sol_uniche)
                 
-                print(f'Le soluzioni per il gruppo relativo alle soluzione numero {l} trovata sono: ')
-                print(f'Originale: {scacchiera}')
+                print(f'\nLe soluzioni per il gruppo relativo alle soluzione numero {l} trovata sono: ')
+                print(f'\nOriginale: {scacchiera}')
                 print(f'Ruotata di 90 gradi: {sol_90}')
                 print(f'Ruotata di 180 GRADI: {sol_180}')
                 print(f'Ruotata di 270 gradi: {sol_270}')
@@ -422,23 +424,55 @@ def sol_punto_7():
     return sol_uniche
 
 
-#main
+def main():
 
-#sol_punto_1()
+    print("\n    MENU INTERATTIVO PER IL PROBLEMA DELLE 8/N REGINE   ")
+
+    print('\nPosso risolvere i seguenti quesiti: ')
+    print("\n1. Trova 10 soluzioni del problema in dimensione 8, indicando il tempo medio impiegato per trovarne una. ")
+    print("2. Conta quanti tentativi vengono effettuati prima di trovare tutte le (uniche) soluzioni del problema. ")
+    print("3. Conta quante volte viene ripetuta ogni soluzione trovata più di una volta. ")
+    print("4. Trova una soluzione per il problema in dimensione N, scelta arbitrariamente. ")
+    print("5. Trova il lato maggiore possibile per cui si riesca a trovare una soluzione in meno di 30 secondi. ")
+    print("6. Trova 10 soluzioni uniche per il problema delle 8 regine e le rispettive soluzioni simmetriche. ")
+    
+    scelta = input('\nQuale problema vuoi risolvere? ')
+
+    if scelta == '1':
+
+        sol_punto_1()
 
 
-#sol_punto_2_3()
+    elif scelta == '2':
+    
+        sol_punto_2_3()
+
+
+    elif scelta == '3':
+        
+        sol_punto_4()
+
+    
+    elif scelta == '4':
+    
+        #faccio scegliere all'utente la dimensione della scacchiera
+        N = int(input('Di che grandezza si desidera la scacchiera? '))
+        sol_punto_5(N)
+
+    elif scelta == '5':
+
+        sol_punto_6()
+
+    
+    elif scelta == '6':
+
+        sol_punto_7()
+
+    else: 
+
+        print('Spiacente! Questo quesito non è nel mio database. Riprovare con uno dei numeri indicati. ')
+
+main()
 
 
 
-#sol_punto_4()
-
-#faccio scegliere all'utente la dimensione della scacchiera
-#N = int(input('Di che grandezza si desidera la scacchiera? '))
-#solution = sol_punto_5(8)
-
-#sol_punto_6()
-
-#ruota_90(solution)
-
-sol_punto_7()

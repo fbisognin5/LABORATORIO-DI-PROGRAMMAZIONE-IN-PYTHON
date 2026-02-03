@@ -171,6 +171,105 @@ def f_punto_6(nome_ricevuto):
         e quindi a breve compirai {dati['età'] + 1} anni. Ti manderemo gli auguri a {dati['mail']}'''
         print(messaggio)
 
+    else: 
+        print('Spiacente! Il nome richiesto non è in rubrica. Riprovare, controllando le maiuscole. ')
+
+
+def main():
+
+    #calcolo il numero degli argomenti passati dall' utente dal terminale
+    numero_argomenti = len(sys.argv)
+
+    if numero_argomenti < 2:
+
+        print("Errore! Si prega di specificare il numero dell' esercizio che si vuole svolgere (6 o 7), dopo il nome dell' esercizio ")
+
+        return
+
+    #estraggo il numero selezionato per decidere quale esercizio svolgere
+    scelta = sys.argv[1]
+    
+    #creo un oggetto ArgumentParser e lo assegno alla variable "parser". #lo faccio fuori da tutti i blocchi 
+    #if perchè varrà per entrambi
+    parser =  argparse.ArgumentParser()
+
+    if scelta == '6':
+        
+        #aggiungo il comando sul nome
+        parser.add_argument('-n','--nome',help='stampa il messaggio per il nome passato come argomento')
+    
+        #seleziono solamente i valori corrispondenti agli indici successivi all' 1, cosi da escludere
+        #il numero dell' esercizio scelto
+        argomenti_rimanenti = sys.argv[2:numero_argomenti]
+        
+        #faccio il parsing degli argomenti, leggo cioè gli argomenti del terminale
+        args = parser.parse_args(argomenti_rimanenti)
+        
+        nome = args.nome
+
+        #controllo se scriviamo un nome oppure no. Avevo provato a scrivere if nome != '', ma non
+        #mi entrava dentro il ciclo e non printava alcun errore, crushando direttamente
+        if nome is not None:
+            
+            f_punto_6(nome)
+
+        else:
+            print('Errore! Devi specificare un nome, scrivendo -n. ')
+
+
+    #punto 7 per eseguire tutti i punti precedenti (dall' 1 al 5)
+
+
+    elif scelta == '7':
+
+        #aggiungo tutti i possibili comandi che l'utente può passare in input da linea di comando
+        parser.add_argument('-p1','--lista_completa', action = 'store_true', help = 'Esegue il punto 1')
+        parser.add_argument('-p2','--lista_ordinata_2', action = 'store_true', help = 'Esegue il punto 2')
+        parser.add_argument('-p3','--lista_ordinata_3', action = 'store_true', help = 'Esegue il punto 3' )
+        parser.add_argument('-p4','--nomi', action = 'store_true', help = 'Esegue il punto 4')
+        parser.add_argument('-c','--chiave', help = 'Esegue il punto 5')
+
+        if numero_argomenti == 2:
+
+           print("Errore! Si prega di digitare uno dei comandi dopo il nome dell'esercizio. ")
+
+            #faccio uscire subito la funzione se entro dentro questo blocco if
+           return
+        
+        
+        argomenti_rimanenti = sys.argv[2:numero_argomenti]
+        
+        args = parser.parse_args(argomenti_rimanenti)
+
+        #aggiungo questo controllo per evitare che non venga scritto nulla
+        #metto 2 e non 1 perchè il primo argomento è sempre il nome del programma,
+        #come esplicitato nella parte teorica e poi c'è il numero dell' esercizio
+
+        #asssegno a delle variabili
+        esecuzione_p1 = args.lista_completa
+        esecuzione_p2 = args.lista_ordinata_2
+        esecuzione_p3 = args.lista_ordinata_3
+        esecuzione_p4 = args.nomi
+        chiave_p5 = args.chiave
+
+        #serie di if per controllare cosa viene passato dall' utente come input da linea di comando
+        if esecuzione_p1:
+            f_punto_1()
+        if esecuzione_p2:
+                f_punto_2_1()
+        if esecuzione_p3:
+            f_punto_3()
+        if esecuzione_p4:
+            f_punto_4()
+        if chiave_p5:
+            f_punto_5(chiave_p5)
+
+
+    else: 
+        
+        print('Errore! Digitare, in numeri, 6 oppure 7. ')
+
+
 
 #funzione per il punto 1
 def genera_file():
@@ -192,14 +291,14 @@ def genera_file():
             stringa_valori = persona + ', ' + ', '.join(lista_valori) + '\n'
             #scrivo il contenuto del file appena definito
             contenuto = file_testo.write(stringa_valori)
-    print('Il file "rubrica.txt" è stato aggiornato')
+
 
 
 import json
 
 def file_json():
     #funzione per il punto 2
-    with open('rubrica_file.json','w') as json_file:
+    with open('rubrica.json','w') as json_file:
         # creo il file json, con una struttura analoga a quella del dizionario presente nel programma
         json.dump(rubrica, json_file)
         #da ricerche su internet, avevo visto che si poteva utilizzare eventualmente la keyword argument "indent" come terzo argomento per dump()
@@ -214,70 +313,39 @@ def lettura_json():
 
     print(f'Il contenuto della rubrica è il seguente: {rubrica}')      
         
-        
-#main
 
-###################
+#funzione main_4 con i 3 punti da svolgere per l'esercizio 4
+def main_4():
+    '''Gestisce la scelta dell'azione che l'utente vuole effettuare sulla rubrica (o sui file caricati)'''
 
-#punto 6 nel main
-#creo un oggetto ArgumentParser e lo assegno alla variable "parser"
-#parser =  argparse.ArgumentParser()
-#parser.add_argument('-n','--nome',help='stampa il messaggio per il nome passato come argomento')
-#faccio il parsing degli argomenti, leggo cioè gli argomenti del terminale
-#args = parser.parse_args()
-#nome = args.nome
+    print('  GESTIONE DEL FILE RUBRICA  ')
+    print("\nE' possibile effettuare le seguenti operazioni sulla rubrica: ")
+    print("\n1. Genera un file chiamato 'rubrica.txt' a partire da essa")
+    print("2. Crea un file 'rubrica.json' a partire da essa")
+    print('3. Salva in formato JSON visualizzandone il contenuto')
 
-#controllo su come scriviamo il nome
-#if nome in rubrica:
-#    f_punto_6(nome)
-#else:
-#    print('Attenzione! Il nome richiesto non è in rubrica. Riprovare')
+    scelta = input("\nInserire il numero relativo all' operazione desiderata: ")
 
+    if scelta == '1':
 
-#punto 7 per eseguire tutti i punti precedenti (dall' 1 al 5)
+        genera_file()
 
-#creo un oggetto ArgumentParser e lo assegno alla variable "parser"
-#parser =  argparse.ArgumentParser()
-#aggiungo tutti i possibili comandi che l'utente può passare in input da linea di comando
-#parser.add_argument('-p1','--lista_completa', action = 'store_true', help = 'Esegue il punto 1')
-#parser.add_argument('-p2','--lista_ordinata_2', action = 'store_true', help = 'Esegue il punto 2')
-#parser.add_argument('-p3','--lista_ordinata_3', action = 'store_true', help = 'Esegue il punto 3' )
-#parser.add_argument('-p4','--nomi', action = 'store_true', help = 'Esegue il punto 4')
-#parser.add_argument('-c','--chiave', help = 'Esegue il punto 5')
+        print("\nFile 'rubrica.txt' creato correttamente!")
 
-#args = parser.parse_args()
+    elif scelta == '2':
 
-#aggiungo questo controllo per evitare che non venga scritto nulla
-#if len(sys.argv) == 1:
-#    print("Digitare qualcosa dopo il nome del programma, altrimenti non succederà nulla!")
+        file_json()
 
-#asssegno a delle variabili
-#esecuzione_p1 = args.lista_completa
-#esecuzione_p2 = args.lista_ordinata_2
-#esecuzione_p3 = args.lista_ordinata_3
-#esecuzione_p4 = args.nomi
-#chiave_p5 = args.chiave
+        print('\nRubrica esportata correttamente in un file .json!')
+
+    elif scelta == '3':
+
+        lettura_json()
+
+    else:
+
+        print('\nScelta non valida! Riprova.')
 
 
-
-#if esecuzione_p1:
-#    f_punto_1()
-#if esecuzione_p2:
-#    f_punto_2_1()
-#if esecuzione_p3:
-#    f_punto_3()
-#if esecuzione_p4:
-#    f_punto_4()
-#if chiave_p5:
-#    f_punto_5(chiave_p5)
-
-#########################
-
-#main effettivo per l'esercizio 4
-
-#genera_file()
-
-#file_json()
-
-lettura_json()
-
+    
+main_4()

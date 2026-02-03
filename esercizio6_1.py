@@ -11,7 +11,7 @@ class Rubrica :
         self.contatti = dizionario_dati
 
     @classmethod
-    def inizializza__con_json(cls, nome_file):
+    def inizializza_con_json(cls, nome_file):
         '''Metodo della classe che inizializza la rubrica con un file json'''
     
         with open(nome_file, 'r') as file_json:
@@ -73,11 +73,12 @@ class Rubrica :
         
         #condizione di controllo sull'apertura della rubrica
         if self.contatti == None:
-            print('Errore! Per favore, prima apri una rubrica')
+            print('\nErrore! Per favore, prima apri una rubrica')
 
         else:
+            #aggiungo nome e informazioni relative al nome scelto
             self.contatti[nome] = informazioni 
-            print(f'Contatto "{nome}" aggiunto con successo!')
+            print(f'\nContatto "{nome}" aggiunto con successo!')
 
     
     def rimuovi(self, nome):
@@ -86,7 +87,7 @@ class Rubrica :
         #condizione di controllo sulla presenza del contatto richiesto da rimuovere
         if self.contatti == None:
 
-            print('Spiacente! La rubrica è vuota.')
+            print('\nSpiacente! La rubrica è vuota.')
 
             #in questo caso, se la condizione è verificata, subito prima di uscire dal blocco di istruzioni
             #dell' if devo per forza dire al metodo(alla funzione) di uscire, altrimenti passerebbe al punto successivo
@@ -96,15 +97,14 @@ class Rubrica :
         #controllo se il nome richiesto è già presente nella rubrica
         if nome in self.contatti:
 
-            #qui uso il metodo remove perchè controllo prima se tale chiave esiste o meno nella rubrica
-            #se non esiste, viene saltato il comando e non rischio di ricevere un messaggio di errore
-            self.contatti[nome].pop()
+            #uso il metodo pop() per rimuovere il nome richiesto 
+            self.contatti.pop(nome)
             #mi basta rimuovere solo il nome, con esso vengono rimossi anche tutti i suoi dati
-            print(f'Il contatto "{nome}" è stato rimosso correttamente dalla rubrica.')
+            print(f'\nIl contatto "{nome}" è stato rimosso correttamente dalla rubrica.')
 
         else:
 
-            print(f'Spiacente! Il contatto "{nome}" non è presente in rubrica.')
+            print(f'\nSpiacente! Il contatto "{nome}" non è presente in rubrica.')
 
 
     def stampa_informazioni(self, nome):
@@ -112,7 +112,7 @@ class Rubrica :
 
         if self.contatti == None:
 
-            print('Spiacente! La rubrica è vuota.')
+            print('\nSpiacente! La rubrica è vuota.')
 
             #in questo caso, se la condizione è verificata, subito prima di uscire dal blocco di istruzioni
             #dell' if devo per forza dire al metodo(alla funzione) di uscire, altrimenti passerebbe al punto successivo
@@ -124,20 +124,20 @@ class Rubrica :
             #definisco una variabile ausiliaria per rappresentare il sottodizionario delle informazioni
             sotto_diz = self.contatti[nome]
 
-            print(f'Le informazioni relative al contatto {nome} sono le seguenti:')
+            print(f'\nLe informazioni relative al contatto {nome} sono le seguenti:')
             #qui devo per forza usare sotto_diz[] perchè le variabili non esistono al di fuori
-            print(f'Sesso: {sotto_diz[sesso]} , Data di nascita: {sotto_diz[giorno]} {sotto_diz[mese]} {sotto_diz[anno]} , Età: {sotto_diz[età]} , Mail: {sotto_diz[mail]} ')
+            print(f'\nData di nascita: {sotto_diz['giorno']} {sotto_diz['mese']} {sotto_diz['anno']} , Età: {sotto_diz['età']} , Sesso: {sotto_diz['sesso']}, Mail: {sotto_diz['mail']} ')
 
-            #se il nome richiesto non è tra i contatti, stampo un messaggio di errore
-            else: 
-                print(f'Spiacenti! Il contatto "{nome}" non è presente in rubrica.')
+        #se il nome richiesto non è tra i contatti, stampo un messaggio di errore
+        else: 
+            print(f'Spiacenti! Il contatto "{nome}" non è presente in rubrica.')
 
     
     def salva_su(self, nome_file):
 
         #se la rubrica è vuota, stampo il messaggio di errore richiesto
         if self.contatti == None:
-            print('Spiacente! La rubrica è vuota.')
+            print('\nSpiacente! La rubrica è vuota.')
 
         #arrivati a questo punto, la rubrica non è vuota e dunque dobbiamo introdurre
         #un controllo sul nome del file per arrivare a scegliere su quale tipo di file salvare
@@ -189,7 +189,7 @@ class Rubrica :
             
             #condizione per il controllo di un' estensione diversa dalle 2 specificate
             elif nome_estensione != 'json' and nome_estensione != 'txt':
-                print('Spiacente! Il nome non corrisponde a nessuna estensione compatibile.')
+                print('\nSpiacente! Il nome non corrisponde a nessuna estensione compatibile.')
                         
 
 
