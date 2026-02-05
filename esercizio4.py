@@ -22,12 +22,19 @@ rubrica = {
 
 # punto 1 per la stampa di stringhe formattate
 def f_punto_1():
+    '''Risolve il punto 1, visualizzando a schermo delle stringhe formattate con chiavi 
+       e valori relativi ad ogni contatto
+    '''
+    
     print('Il risultato del punto 1 è:')
     for nome in rubrica:
+        
         #accedo ai sotto dizionari vedendoli come valori delle chiavi di rubrica, ossia i nomi in rubrica
         info = rubrica [nome]
         print(f'{nome}')
+        
         for chiave in info: 
+            
             #come prima, ma considero ora i sottodizionari
             valore = info[chiave]
             print(f'{chiave} : {valore}')
@@ -37,19 +44,28 @@ def f_punto_1():
 
 #creo la lista delle coppie "nomi-età"
 def f_punto_2_1():
+    '''Funzione ausiliaria per la risoluzione del punto 2. Mi permette di stampare a schermo
+        la lista delle età in ordine crescente, tramite un ordinamento scritto "manualmente"
+    '''
     
     lista_nomi_eta = []
 
     for nome in rubrica:
+        
         #accedo all' età vista come valore della chiave 'età' nei sotto dizionari
         eta = rubrica[nome]['età']
+        
         #riempio la lista composta dalle coppie "nome-età" che mi servirà successivamente
         lista_nomi_eta.append([nome, eta])
+    
     #ciclo per l'ordinamento manuale della lista
     lungh_lista = len(lista_nomi_eta)
+    
     for i in range(lungh_lista):
+        
+        #uso il doppio indice per accedere alle età, che sono sempre in posizione 1 nelle liste di coppie
         for j in range(lungh_lista - i - 1):
-            #uso il doppio indice per accedere alle età, che sono sempre in posizione 1 nelle liste di coppie
+            
             if lista_nomi_eta[j][1] > lista_nomi_eta[j+1][1]:
                 #come già fatto, devo per forza considerare una variabile temporanea cosi da non sovrascrivere il numero maggiore
                 numero_temp = lista_nomi_eta[j]
@@ -58,7 +74,9 @@ def f_punto_2_1():
 
     #stampo ora i nomi corrispindenti alle età ordinate e la lista ordinata
     lista_eta_ord = []
+    
     for coppia in lista_nomi_eta:
+        
         lista_eta_ord.append(coppia[1])
         print(coppia[0])
     
@@ -68,20 +86,30 @@ def f_punto_2_1():
 
 #funzione modificata per fare si che ritorni la lista da usare poi nel punto 3
 def f_punto_2_2():
+    '''Seconda funzione ausiliaria per la risoluzione del punto 2. Ritorna la lista delle età costruita 
+        grazie alla funzione f_punto_2_1. E' sostanzialmente una f_punto_2_1 modificata.
+    '''
     
     lista_nomi_eta = []
 
     for nome in rubrica:
+        
         #accedo all' età vista come valore della chiave 'età' nei sotto dizionari
         eta = rubrica[nome]['età']
         #riempio la lista composta dalle coppie "nome-età" che mi servirà successivamente
         lista_nomi_eta.append([nome, eta])
+    
     #ciclo per l'ordinamento manuale della lista
     lungh_lista = len(lista_nomi_eta)
+    
     for i in range(lungh_lista):
+        
+        #uso il doppio indice per accedere alle età, che sono sempre in posizione 1 nelle liste di coppie
         for j in range(lungh_lista - i - 1):
-            #uso il doppio indice per accedere alle età, che sono sempre in posizione 1 nelle liste di coppie
+            
+    
             if lista_nomi_eta[j][1] > lista_nomi_eta[j+1][1]:
+                
                 #come già fatto, devo per forza considerare una variabile temporanea cosi da non sovrascrivere il numero maggiore
                 numero_temp = lista_nomi_eta[j]
                 lista_nomi_eta[j] = lista_nomi_eta[j+1]
@@ -89,18 +117,24 @@ def f_punto_2_2():
 
     #stampo ora i nomi corrispindenti alle età ordinate e la lista ordinata
     lista_eta_ord = []
+    
     for coppia in lista_nomi_eta:
+        
         lista_eta_ord.append(coppia[1])
     return lista_eta_ord
 
 #punto 3 per invertire l'ordine della lista precedentemente costruita
 
 def f_punto_3():
+    '''Risolve il punto 3 dell'esercizio, invertendo l'ordine della lista di cui al punto precedente
+        e stampandola su schermo
+    '''
     #creo questa lista vuota perchè non posso riutilizzare list_eta_ord
     lista_eta_ord_mod = []
     
     #ricavo di nuovo la lunghezza della lista delle età
     lista_eta = []
+    
     for nome in rubrica:
         eta = rubrica[nome]['età']
         lista_eta.append(eta)
@@ -125,50 +159,75 @@ def f_punto_4():
     nascita = ''
 
     for nome in rubrica:
+        
         #assegno a dati il dizionario con tutti i dati del "nome"
         dati = rubrica[nome]
         #distinguo sulla base del sesso
+        
         if dati['sesso'] == 'M':
+            
             suffisso = 'Caro'
             nascita = 'nato'
+        
         else:
+            
             suffisso = 'Cara'
             nascita = 'nata'
+        
         #stampo il messaggio per ogni persona presente nella rubrica
         messaggio = f'''
         {suffisso} {nome}, sei {nascita} il {dati['giorno']} di {dati['mese']} del {dati['anno']}
         e quindi a breve compirai {dati['età'] + 1} anni. Ti manderemo gli auguri a {dati['mail']}'''
+        
         print(messaggio)
 
 
 #punto 5 sugli argomenti passati dalla linea di comando
 
 def f_punto_5(chiave_ricevuta): 
+    '''Riceve come input la chiave ricevuta dall'utente e visualizza il contenuto relativo
+    alla rubrica valori per questa chiave
+    ''' 
+    
     chiave_scelta = chiave_ricevuta 
 
     for nome in rubrica:
+        
         if chiave_scelta in rubrica[nome]:
+            
             dato_richiesto = rubrica[nome][chiave_scelta]
             print(f'Il contenuto della rubrica corrispondente alla chiave "{chiave_scelta}" per {nome} è : {dato_richiesto}')
+        
         else:
             print(f'Spiacente! La chiave richiesta "{chiave_scelta}" non è stata trovata per {nome}. Riprovare')
 
 
 #punto 6 sulla visualizzazione della stringa per uno specifico nome
 def f_punto_6(nome_ricevuto):
+    '''Prende in input il nome ricevuto dall'utente e visualizza il messaggio del punto 4 
+    solamente per l'utente selezionato
+    '''
+    
     if nome_ricevuto in rubrica:
+        
         dati = rubrica[nome_ricevuto]
         #distinguo sulla base del sesso
+        
         if dati['sesso'] == 'M':
+            
             suffisso = 'Caro'
             nascita = 'nato'
+        
         else:
+            
             suffisso = 'Cara'
             nascita = 'nata'
+        
         #stampo il messaggio per ogni persona presente nella rubrica
         messaggio = f'''
         {suffisso} {nome_ricevuto}, sei {nascita} il {dati['giorno']} di {dati['mese']} del {dati['anno']}
         e quindi a breve compirai {dati['età'] + 1} anni. Ti manderemo gli auguri a {dati['mail']}'''
+        
         print(messaggio)
 
     else: 
@@ -176,6 +235,7 @@ def f_punto_6(nome_ricevuto):
 
 
 def main():
+    '''Funzione che gestisce la scelta degli input da linea di comando e quale punto svolgere'''
 
     #calcolo il numero degli argomenti passati dall' utente dal terminale
     numero_argomenti = len(sys.argv)
@@ -273,22 +333,31 @@ def main():
 
 #funzione per il punto 1
 def genera_file():
+    '''Gestisce la creazione e il salvataggio un file in formato .txt'''
+    
     #scrivo un file "rubrica.txt" e lo salvo come "file_testo" 
     with open('rubrica.txt', 'w') as file_testo:
+        
         #ciclo for sui nomi salvati in rubrica
         for persona in rubrica:
+            
             #creo qui la lista valori vuota che verrà riempita una volta trasformati i valori stessi in stringa. 
             #se la creassi fuori dal ciclo for, dovrei ricordarmi di svuotarla al termine di questo primo ciclo for
             lista_valori = []
+            
             #accedo ai valori associati alla persona in rubrica, cioè ai valori associati alle chiavi nei "sotto-dizionari"
             valori = rubrica[persona].values()
             #ciclo su tali valori e riempio la lista creata precedentemente
+            
             for val in valori:
+                
                 #valori è una dict_values, quindi per sicurezza trasformo tutti i suoi elementi in stringhe 
                 #cosi da non avere problemi nel codice
                 lista_valori.append(str(val))
+            
             # creo manualmente le stringhe che vedrò nel file di testo, ricordandomi di andare a capo
             stringa_valori = persona + ', ' + ', '.join(lista_valori) + '\n'
+            
             #scrivo il contenuto del file appena definito
             contenuto = file_testo.write(stringa_valori)
 
@@ -297,17 +366,22 @@ def genera_file():
 import json
 
 def file_json():
-    #funzione per il punto 2
+    '''Gestisce la creazione e la scrittura di un file json'''
+    
     with open('rubrica.json','w') as json_file:
+        
         # creo il file json, con una struttura analoga a quella del dizionario presente nel programma
         json.dump(rubrica, json_file)
+        
         #da ricerche su internet, avevo visto che si poteva utilizzare eventualmente la keyword argument "indent" come terzo argomento per dump()
         #le righe di codice sono eventualmente riportate sotto
         #json.dump(rubrica, json_file, indent=4)
     
 
-#funzione per il punto 3
+
 def lettura_json():
+    '''Gestisce la lettura di un file json'''
+    
     with open ('rubrica_file.json','r') as read_file:
         rubrica = json.load(read_file)
 
