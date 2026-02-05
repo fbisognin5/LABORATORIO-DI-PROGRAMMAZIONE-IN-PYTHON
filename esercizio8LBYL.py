@@ -19,18 +19,19 @@ def scelta_parole_json():
 
     if scelta == '':
 
-        print('\nSpiacente! Digitare qualcosa prima di proseguire. ')
+        print('\nSpiacente! Si prega di ricominciare il procedimento, digitando qualcosa prima di proseguire. ')
 
-        #faccio uscire la funzione subito per far riscrivere l'utente
-        return
+        #scrivo return False per dire all' interprete che una condizione ha fallito nel controllo che farò nel main
+        #e per far uscire immediatamente l'interprete. cosi sarà fatto anche negli altri punti che svilupperò
+        return False
 
     for carattere in scelta:
 
         if carattere not in numeri:
 
-            print('\nSpiacente! Inserire solamente dei numeri. ')
+            print('\nSpiacente! Si prega di ricominciare il procedimento, inserendo solamente dei numeri. ')
 
-            return
+            return False
 
     
     #sono sicuro al 100% che ci sia un numero, visto il controllo precedente, quindi
@@ -57,7 +58,7 @@ def scelta_parole_json():
 
             print('\nPer favore, scrivere qualche parola sulla tastiera')
         
-            return
+            return False
 
         
         #creo un flag per il controllo della parola. Se è = 1, allora la parola è
@@ -81,7 +82,13 @@ def scelta_parole_json():
 
         if len(parola) < 2:
 
-            print(f'\nSicuro che volessi scrivere {parola}? Sembrerebbe essere troppo corta.')
+            if parola in numeri:
+
+                return False
+
+            else:
+
+                print(f'\nSicuro che volessi scrivere {parola}? Sembrerebbe essere troppo corta o non accettabile.')
 
             parola_ok = 0
 
@@ -100,7 +107,7 @@ def scelta_parole_json():
     #trasformo la lista in una stringa cosi da visualizzare meglio le parole scelte dall'utente(diverso dal giocatore)
     stringa_parole =','.join(lista_parole)
     
-    print(f'\nLa lista finale delle parole è scelte è {stringa_parole}.')
+    print(f'\nLa lista finale delle parole scelte è {stringa_parole}.')
 
     #scrivo un file json contente le parole scelte interattivamente dall'utente, chiamato 'parole.json'
 
@@ -109,6 +116,9 @@ def scelta_parole_json():
         json.dump(lista_parole, scrittura_file)
 
     print(f"\nFile 'parole.json' creato correttamente, con al suo interno {lunghezza} parole!  ")
+
+
+    return True
 
 
 
@@ -150,13 +160,13 @@ def preparazione_gioco():
         #messaggio che stampo qualora la lista non presenti alcun elemento 
         else:
 
-            print('Errore!La lista è vuota. Per favore aggiungere delle parole per poterne selezionare una casualmente')
+            print('\nErrore! La lista è vuota. Per favore aggiungere delle parole per poterne selezionare una casualmente')
 
             return
     
     else:
 
-        print(f'\nSpiacente!Il file {documento} non esiste. Si prega di crearlo prima di procedere con le azioni desiderate. ')
+        print(f'\nSpiacente! Il file {documento} non esiste. Si prega di crearlo prima di procedere con le azioni desiderate. ')
 
         return
 
@@ -169,8 +179,11 @@ def parte_tentativi_grafica (tentativi):
     #che riguardano esclusivamente il numero delle vite
 
     #la rappresentazione grafica avviene tramite l'utilizzo di stringhe che creo "a mano" qui sotto
+    #da ricerche su internet, visto che non mi printava correttamente il backslash (probabilmente perchè
+    #l'interprete lo vedeva come un "a capo", ho trovato che bastava scrivere la lettera "r" per dire all' interprete
+    #di "stampare tutto cosi com'è")
     vite = [ 
-        '''
+        r'''
                 _ _ _ _ _
                 |      |
                 |      0 
@@ -180,7 +193,7 @@ def parte_tentativi_grafica (tentativi):
         _ _ _ _ _ _ _ _ _ _ _
     
         ''', #0 tentativi rimanenti(sconfitta e fine della partite)
-        '''
+        r'''
                  _ _ _ _ _
                 |      |
                 |      0 
@@ -190,7 +203,7 @@ def parte_tentativi_grafica (tentativi):
         _ _ _ _ _ _ _ _ _ _ _
         
         ''', #1 tentativo rimanente 
-        '''
+        r'''
                 _ _ _ _ _
                 |      |
                 |      0 
@@ -200,7 +213,7 @@ def parte_tentativi_grafica (tentativi):
         _ _ _ _ _ _ _ _ _ _ _
         
         ''', #2 tentativi rimanenti
-        '''
+        r'''
                  _ _ _ _ _
                 |      |
                 |      0 
@@ -210,7 +223,7 @@ def parte_tentativi_grafica (tentativi):
         _ _ _ _ _ _ _ _ _ _ _
         
         ''', #3 tentativi rimanenti
-        '''
+        r'''
                 _ _ _ _ _
                 |      |
                 |      0 
@@ -220,7 +233,7 @@ def parte_tentativi_grafica (tentativi):
         _ _ _ _ _ _ _ _ _ _ _
         
         ''', #4 tentativi rimanenti
-        '''
+        r'''
                 _ _ _ _ _
                 |      |
                 |      0 
@@ -230,7 +243,7 @@ def parte_tentativi_grafica (tentativi):
         _ _ _ _ _ _ _ _ _ _ _
 
         ''', #5 tentativi rimanenti
-        '''
+        r'''
                 _ _ _ _ _
                 |      |
                 |       
@@ -278,7 +291,7 @@ def organizzazione_gioco():
     #introduzione grafica al gioco dell' impiccato
     print("   IL GIOCO DELL' IMPICCATO   ")
     print('\n   REGOLE   ')
-    print('\nUn utente diverso dal giocatore dovrà riempire un file .json con delle parole a sua scelta, in numero come in significato. ')
+    print('\nUn utente diverso dal giocatore ha scritto un file .json con delle parole a sua scelta, in numero come in significato. ')
     print('\nIl giocatore avrà 6 vite, cioè 6 occasioni per indovinare la parola segreta, scelta casualmente dalla lista di cui sopra. ')
     print('\nIl giocatore potrà tentare di indovinare una lettera alla volta. ')
     print('\nLe lettere "a" e "à" sono considerate diverse, così così come tutti i caratteri accentati con quelli non accentati. ')
@@ -307,13 +320,13 @@ def organizzazione_gioco():
 
         #come già fatto all' inizio, trasformo in minuscolo in automatico per evitare di fare il controllo sul 
         #carattere maiuscolo/minuscolo
-        mossa = input('Inserire una lettera: ').lower()
+        mossa = input('\nInserire una lettera: ').lower()
 
         #da qui in poi inizia la serie di controlli if/else su ciò che digita il giocatore
 
         if mossa == '':
             
-            print('Errore! Non è stata digitata alcuna lettere!')
+            print('\nErrore! Non è stata digitata alcuna lettera!')
             #in questo caso utilizzo continue cosi da non proseguire con i successivi controlli,
             #ma far ripartire il codice da zero, quindi ad esempio senza togliere vite ingiustamente
             continue
@@ -325,11 +338,11 @@ def organizzazione_gioco():
             if mossa == soluzione:
 
                 lista_progressi = list(soluzione)
-                print(f'Fantastico! Hai indovinato la parola intera! La soluzione è proprio {mossa}')
+                print(f'\nFantastico! Hai indovinato la parola intera! La soluzione è proprio {mossa}')
                 break
             
             else:
-                print(f'Spiacente! La parola "{mossa}" non è la scelta corretta.')
+                print(f'\nSpiacente! La parola "{mossa}" non è la scelta corretta.')
                 tentativi = tentativi - 1
                 continue
 
@@ -343,7 +356,7 @@ def organizzazione_gioco():
         #controlliamo se la lettera inserita è gia stata inserita
         if mossa in lettere_errate or mossa in lettere_indovinate:
 
-            print(f'Spiacente! "{mossa}" è già stata inserita in un turno precedente')
+            print(f'\nSpiacente! "{mossa}" è già stata inserita in un turno precedente')
 
             continue
 
@@ -351,7 +364,7 @@ def organizzazione_gioco():
 
         if mossa in soluzione:
 
-            print(f'Bingo! La lettera {mossa} è presente nella parola da indovinare.')
+            print(f'\nBingo! La lettera {mossa} è presente nella parola da indovinare.')
 
             #aggiorno la lista di lettere che ho già indovinato
             lettere_indovinate.append(mossa)
@@ -366,13 +379,13 @@ def organizzazione_gioco():
                     lista_progressi[i] = mossa
 
         else: 
-            print(f'Spiacente! La lettera {mossa} non compare tra le lettere della soluzione.')
+            print(f'\nSpiacente! La lettera {mossa} non compare tra le lettere della soluzione.')
 
             #aggiorno la lista delle lettere sbagliate
             lettere_errate.append(mossa)
             
             #diminuisco il numero di tentativi
-            tentativi = tentativi -1 
+            tentativi = tentativi - 1 
 
             #rappresento la situazione "vite del giocatore"
             parte_tentativi_grafica(tentativi)
@@ -380,20 +393,25 @@ def organizzazione_gioco():
 
     #rappresento alla fine la situazione vite, distinguendo tra le due situazioni
     if '_' not in lista_progressi:
-        print(f'Vittoria! La parola era proprio "{soluzione}"!')
+        print(f'\nVittoria! La parola era proprio "{soluzione}"!')
 
     else:
         parte_tentativi_grafica(0)
-        print(f'Sconfitta! La parola da indovinare era "{soluzione}"!')
+        print(f'\nSconfitta! La parola da indovinare era "{soluzione}"!')
 
 
 
-#main
+def main():
+    #chiamo la prima funzione e salvo il risultato in una variabile
+    successo_creazione = scelta_parole_json()
 
-scelta_parole_json()
+    #se la creazione è andata a buon fine, faccio partire il gioco
+    if successo_creazione is True:
+        organizzazione_gioco()
+    else:
+        print("\nIl gioco non può partire perché la configurazione è fallita.")
 
-organizzazione_gioco()
-            
+main()
 
 
 
