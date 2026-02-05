@@ -60,6 +60,7 @@ def f_punto_2_1():
     
     #ciclo per l'ordinamento manuale della lista
     lungh_lista = len(lista_nomi_eta)
+    
     for i in range(lungh_lista):
         
         #uso il doppio indice per accedere alle età, che sono sempre in posizione 1 nella liste di coppie
@@ -137,12 +138,17 @@ def f_punto_2_2():
 #punto 3 per invertire l'ordine della lista precedentemente costruita
 
 def f_punto_3():
+    '''Risolve il punto 3 dell'esercizio, invertendo l'ordine della lista di cui al punto precedente
+        e stampandola su schermo
+    '''
     #creo questa lista vuota perchè non posso riutilizzare list_eta_ord
     lista_eta_ord_mod = []
     
     #ricavo di nuovo la lunghezza della lista delle età
     lista_eta = []
+    
     for nome in rubrica:
+        
         eta = rubrica[nome]['età']
         lista_eta.append(eta)
     
@@ -153,6 +159,7 @@ def f_punto_3():
 
     #algoritmo di riordinamento della lista_eta_ord
     for i in range(lungh_lista):   
+        
         #man mano che cambia l'indice, inserisco il valore corrispondente in posizione 0
         lista_eta_ord_mod.insert(0, lista_punto_sopra[i])
 
@@ -161,42 +168,61 @@ def f_punto_3():
 #punto 4 per la scrittura del messaggio personalizzato
 
 def f_punto_4():
-
+    '''A partire dalla rubrica, stampa un messaggio personalizzato in base al sesso per ogni contatto'''
+    
     suffisso = ''
     nascita = ''
 
     for nome in rubrica:
+        
         #assegno a dati il dizionario con tutti i dati del "nome"
         dati = rubrica[nome]
+        
         #distinguo sulla base del sesso
         if dati['sesso'] == 'M':
+            
             suffisso = 'Caro'
             nascita = 'nato'
+        
         else:
+            
             suffisso = 'Cara'
             nascita = 'nata'
+        
         #stampo il messaggio per ogni persona presente nella rubrica
         messaggio = f'''
         {suffisso} {nome}, sei {nascita} il {dati['giorno']} di {dati['mese']} del {dati['anno']}
         e quindi a breve compirai {dati['età'] + 1} anni. Ti manderemo gli auguri a {dati['mail']}'''
+        
         print(f'Ecco il messaggio da inviare a {nome}: {messaggio} \n')
 
 
 #punto 5 sugli argomenti passati dalla linea di comando
 
-def f_punto_5(chiave_ricevuta): 
+def f_punto_5(chiave_ricevuta):
+    '''Riceve come input la chiave ricevuta dall'utente e visualizza il contenuto relativo
+    alla rubrica valori per questa chiave
+    ''' 
+    
     chiave_scelta = chiave_ricevuta 
 
     for nome in rubrica:
+        
         if chiave_scelta in rubrica[nome]:
+            
             dato_richiesto = rubrica[nome][chiave_scelta]
             print(f'Il contenuto della rubrica corrispondente alla chiave "{chiave_scelta}" per {nome} è : {dato_richiesto}')
+        
         else:
             print(f'Spiacente! La chiave richiesta "{chiave_scelta}" non è stata trovata per {nome}. Riprovare')
 
 
 #punto 6 sulla visualizzazione della stringa per uno specifico nome
 def f_punto_6(nome_ricevuto):
+    '''Prende in input il nome ricevuto dall'utente e visualizza il messaggio del punto 4 
+    solamente per l'utente selezionato
+    '''
+
     if nome_ricevuto in rubrica:
         dati = rubrica[nome_ricevuto]
         #distinguo sulla base del sesso
@@ -217,6 +243,7 @@ def f_punto_6(nome_ricevuto):
 
     
 def main():
+    '''Funzione che gestisce la scelta degli input da linea di comando e quale punto svolgere'''
 
     #calcolo il numero degli argomenti passati dall' utente dal terminale
     numero_argomenti = len(sys.argv)
