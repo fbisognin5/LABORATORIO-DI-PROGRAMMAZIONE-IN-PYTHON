@@ -141,8 +141,7 @@ def f_punto_3():
     '''Risolve il punto 3 dell'esercizio, invertendo l'ordine della lista di cui al punto precedente
         e stampandola su schermo
     '''
-    #creo questa lista vuota perchè non posso riutilizzare list_eta_ord
-    lista_eta_ord_mod = []
+    lista_eta_ord_decrescente = []
     
     #ricavo di nuovo la lunghezza della lista delle età
     lista_eta = []
@@ -161,9 +160,9 @@ def f_punto_3():
     for i in range(lungh_lista):   
         
         #man mano che cambia l'indice, inserisco il valore corrispondente in posizione 0
-        lista_eta_ord_mod.insert(0, lista_punto_sopra[i])
+        lista_eta_ord_decrescente.insert(0, lista_punto_sopra[i])
 
-    print(f'La lista delle età, questa volta in ordine decrescente di età è: {lista_eta_ord_mod}')
+    print(f'La lista delle età, questa volta in ordine decrescente di età è: {lista_eta_ord_decrescente}')
 
 #punto 4 per la scrittura del messaggio personalizzato
 
@@ -203,7 +202,7 @@ def f_punto_5(chiave_ricevuta):
     '''Riceve come input la chiave ricevuta dall'utente e visualizza il contenuto relativo
     alla rubrica valori per questa chiave
     ''' 
-    
+    #mi sono accorto che non ha senso ma me ne sono accorto tardi
     chiave_scelta = chiave_ricevuta 
 
     for nome in rubrica:

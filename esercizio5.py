@@ -161,7 +161,7 @@ def sol_punto_4():
     #non ero sicuro su che numero di soluzioni(uniche) applicarla, quindi ho preferito generalizzare ad un n generico, minore di 92
     
     #gestisco qui la scelta dell'intero n
-    n = int(input('Scrivere il numero di soluzioni distinte che si desidera trovare per il problema delle 8 regine: '))
+    n = int(input('\nScrivere il numero di soluzioni distinte che si desidera trovare per il problema delle 8 regine: '))
     if n > 92:
         print('\nAttenzione: inserire un numero minore di 92!')
     #inizializzo il generatore delle permutazioni
@@ -314,7 +314,7 @@ def sol_punto_6():
     
     #il numero massimo corrisponde ad N-2 perchè se esco dal ciclo while per N, viene comunque eseguito l'update a N+1, che diventa
     #nuovo N e dunque devo "tornare indietro" di 2 unità per ottenere l'ultimo numero per cui si è impiegato un tempo inferiore a 30s.
-    print(f'Il numero massimo per cui sono riuscito a trovare una soluzione in meno di 30 secondi è {N - 2}')
+    print(f'Il numero massimo per cui sono riuscito a trovare una soluzione in meno di 30 secondi è {N - 1}')
 
 
 
@@ -418,7 +418,7 @@ def sol_punto_7():
                 print(f'\nLe soluzioni per il gruppo relativo alle soluzione numero {l} trovata sono: ')
                 print(f'\nOriginale: {scacchiera}')
                 print(f'Ruotata di 90 gradi: {sol_90}')
-                print(f'Ruotata di 180 GRADI: {sol_180}')
+                print(f'Ruotata di 180 gradi: {sol_180}')
                 print(f'Ruotata di 270 gradi: {sol_270}')
 
     return sol_uniche

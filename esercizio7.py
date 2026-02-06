@@ -129,7 +129,7 @@ class Integratore:
         '''Gestisce il plot dei grafici e il punto riguardante la soglia passata dall'utente'''
 
         #ricordo che metto il trattino per non considerare il secondo output della funzione subplots
-        fig, _ = plt.subplots(nrows=1, ncols=1)
+        fig, _ = plt.subplots()
 
         graph = fig.gca()
 
@@ -184,7 +184,7 @@ class Integratore:
         x_sopra_soglia = []
         y_sopra_soglia = []
 
-        #indica quante entrate presenta il vettore y
+        #indica quante entrate presenta la lista y
         dimensione = len(y_fin)
 
        

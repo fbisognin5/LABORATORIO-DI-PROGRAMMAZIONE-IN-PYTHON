@@ -3,7 +3,24 @@ from esercizio6_1 import Rubrica
 def main():
     '''Permette all'utente di scegliere interattivamente quale operazione eseguire sulla sua rubrica'''
 
-    #inizializzo la mia rubrica 
+    rubrica = {
+    'Paolino Paperino': {'giorno': 9,
+                        'mese': 'giugno',
+                        'anno': 1934,
+                        'età': 89,
+                        'sesso': 'M',
+                        'mail': 'paolino.paperin0@disney.org'},
+    'Ron Weasley': {'giorno': 1, 
+                    'mese': 'marzo', 
+                    'anno': 1980, 
+                    'età': 43, 
+                    'sesso': 'M', 
+                    'mail': 'ron_weasley80@hogwards.uk'},
+    'Ramona Flowers': {'giorno': 19, 'mese': 'ottobre', 'anno': 2004, 'età': 19, 'sesso': 'F', 'mail': 'ramona.fls@gmail.com'},
+    'Madoka Ayukawa': {'giorno': 25, 'mese': 'maggio', 'anno': 1969, 'età': 54, 'sesso': 'F', 'mail': 'madoka_sax@asahi_net.jp'}
+    }
+    
+    #inizializzo la mia istanza
     la_mia_rubrica = Rubrica()
 
     #successivamente imposterò un ciclo while, quindi per fare il primo confronto inizio con una stringa vuota
@@ -13,7 +30,7 @@ def main():
 
         #stampo a schermo tutte le possibilità a disposizione dell'utente
         print('\nMenù interattivo delle possibili azioni')
-        print('1. Per aprire la rubrica leggendola da un file, digitare APRI')
+        print('1. Per aprire la rubrica leggendola da un file contenente i dati, digitare APRI')
         print('2. Per aggiungere un contatto alla rubrica, digitare AGGIUNGI')
         print('3. Per rimuovere un contatto a scelta dalla rubrica, digitare RIMUOVI')
         print('4. Per salvare la rubrica su un file .json o .txt, digitare SALVA')
@@ -25,21 +42,13 @@ def main():
         #di caratteri speciali, venga comunque riconosciuto ed eseguito.
         scelta = input('\nCosa vuoi che faccia? ').upper()
         
-        #lista_punteggiatura = [',',';','.',';','?','!']
-        #for carattere in scelta:
-         #   if carattere in lista_punteggiatura:
-         #       print('Errore! Si prega di rimuovere il carattere speciale inserito')
+        
 
         #inizio una serie di if-elif per confrontare manualmente l' operazione da fare con quella
         #scelta dall'utente a schermo
 
         #condizione sulla scelta "apertura della rubrica"
         if scelta == 'APRI':
-
-            ########
-            #una volta capito try_except, provare a metterlo qui per gestire il caso in cui non vi
-            #sia alcun file esistente con il nome che inseriamo da input
-            ########
             
             #faccio inserire il nome del file da caricare come rubrica
             file_da_inserire = input('Inserisci il nome del file da caricare: ')

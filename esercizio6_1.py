@@ -14,12 +14,21 @@ class Rubrica :
     def inizializza_con_json(cls, nome_file):
         '''Metodo della classe che inizializza la rubrica con un file json'''
     
-        with open(nome_file, 'r') as file_json:
+        #aggiunta successiva alla lezione su try-except, pensata in seguito ad un errore di tipo 
+        #FileNotFoundError in seguito alla mancata esistenza del file
+        try:
+            with open(nome_file, 'r') as file_json:
             
-            #uso il metodo load del modulo json per leggere un file json
-            dati = json.load(file_json)
+                #uso il metodo load del modulo json per leggere un file json
+                dati = json.load(file_json)
+                return cls(dati)
+
+        except FileNotFoundError:
+
+            print(f"\nAttenzione! Il file {nome_file} non esiste! Si prega di crearne uno prima di passarcelo. ")
         
-        return cls(dati)
+        #per non crushare restituisco un dizionario vuoto
+        return cls({})
 
     
     @classmethod
@@ -30,40 +39,43 @@ class Rubrica :
         #ausiliario perchè l'istanta non è ancora definita e dunque non saprei dove salvare il contenuto del file di testo
         dizionario_ausiliario = {}
 
-        with open(nome_file, 'r') as file_testo:
-            #analizzo riga per riga il file di testo per costruire il dizionario ausiliario
-            for riga in file_testo:
+        try:
+            with open(nome_file, 'r') as file_testo:
+                #analizzo riga per riga il file di testo per costruire il dizionario ausiliario
+                for riga in file_testo:
 
-                #elimino lo spazio finale per evitare di fare confusione nella costruizione del dizionario
-                riga = riga.strip()
+                    #elimino lo spazio finale per evitare di fare confusione nella costruizione del dizionario
+                    riga = riga.strip()
 
-                #aggiungo le chiavi al dizionario solamente se la riga è vuota
-                if riga != '':
+                    #aggiungo le chiavi al dizionario solamente se la riga è vuota
+                    if riga != '':
 
-                    #divido la riga separando le parole secondo le virgole che sono presenti tra due di esse,
-                    #assumendo (come nel file di testo generato nel punto 4 a partire dalla rubrica assegnata)
-                    #che vi sia una divisione concettuale degli argomenti data dalle virgole
-                    riga_divisa = riga.split(',')
+                        #divido la riga separando le parole secondo le virgole che sono presenti tra due di esse,
+                        #assumendo (come nel file di testo generato nel punto 4 a partire dalla rubrica assegnata)
+                        #che vi sia una divisione concettuale degli argomenti data dalle virgole
+                        riga_divisa = riga.split(',')
 
-                    #split restituisce una lista di stringhe, quindi accedo agli elementi tramite l'operatore di indicizzazione
-                    nome = riga_divisa[0]
+                        #split restituisce una lista di stringhe, quindi accedo agli elementi tramite l'operatore di indicizzazione
+                        nome = riga_divisa[0]
 
-                    info = {
-                        'giorno' : riga_divisa[1],
-                        'mese' : riga_divisa[2],
-                        'anno' : riga_divisa[3],
-                        'età' : riga_divisa[4],
-                        'sesso' : riga_divisa[5],
-                        'mail' : riga_divisa[6],
-                    }
+                        info = {
+                            'giorno' : riga_divisa[1],
+                            'mese' : riga_divisa[2],
+                            'anno' : riga_divisa[3],
+                            'età' : riga_divisa[4],
+                            'sesso' : riga_divisa[5],
+                            'mail' : riga_divisa[6],
+                        }
 
-                    #aggiorno ad ogni iterazione il dizionario ausiliario con nome e rispettivo dizionario
-                    #contenente tutte le informazioni riguardanti il 'nome'
-                    dizionario_ausiliario[nome] = info
+                        #aggiorno ad ogni iterazione il dizionario ausiliario con nome e rispettivo dizionario
+                        #contenente tutte le informazioni riguardanti il 'nome'
+                        dizionario_ausiliario[nome] = info
         
-        #come oggetto del return ho proprio la classe che contienedizionario ausiliario con tutto il contenuto del 
-        #file che ho l'interprete ha "letto" e "tradotto" --> solo ora può essere inizializzato 
-        return cls(dizionario_ausiliario)
+            #come oggetto del return ho proprio la classe che contienedizionario ausiliario con tutto il contenuto del 
+            #file che ho l'interprete ha "letto" e "tradotto" --> solo ora può essere inizializzato 
+            return cls(dizionario_ausiliario)
+        except FileNotFoundError:
+            print(f'\nAttenzione! Il file {nome_file} non esiste. Si prega di crearne uno prima di passarlo. ')
 
             
     #sezione dedicata alla definizione dei metodi per le istanze della classe Rubrica
@@ -126,7 +138,7 @@ class Rubrica :
 
             print(f'\nLe informazioni relative al contatto {nome} sono le seguenti:')
             #qui devo per forza usare sotto_diz[] perchè le variabili non esistono al di fuori
-            print(f'\nData di nascita: {sotto_diz['giorno']} {sotto_diz['mese']} {sotto_diz['anno']} , Età: {sotto_diz['età']} , Sesso: {sotto_diz['sesso']}, Mail: {sotto_diz['mail']} ')
+            print(f"\nData di nascita: {sotto_diz['giorno']} {sotto_diz['mese']} {sotto_diz['anno']} , Età: {sotto_diz['eaà']} , Sesso: {sotto_diz['sesso']}, Mail: {sotto_diz['mail']} ")
 
         #se il nome richiesto non è tra i contatti, stampo un messaggio di errore
         else: 

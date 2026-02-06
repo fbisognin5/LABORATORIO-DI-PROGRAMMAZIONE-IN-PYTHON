@@ -291,9 +291,6 @@ def organizzazione_gioco():
     #ciclo while di controllo sui progressi del giocatore
     while tentativi > 0 and '_' in lista_progressi:
 
-        #åggiorno il giocatore sulle sue vite stampando a schermo le loro rappresentazioni
-        parte_tentativi_grafica(tentativi)
-        
         #aggiorno il giocatore sui suoi successi ed insuccessi
         print(f'\nI tentativi rimanenti sono {tentativi} ')
         #compongo una stringa a partire dalla lista_progressi, con i caratteri rimanenti distanziati

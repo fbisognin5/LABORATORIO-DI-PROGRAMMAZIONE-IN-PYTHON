@@ -28,8 +28,6 @@ Burnt green, and blue and white.
 
 lista_righe = testo.splitlines()
 
-numero_righe = 0
-
 righe_vuote = 0
 
 for riga in lista_righe:
@@ -61,10 +59,10 @@ for riga in lista_righe:
     for parola in parole_della_riga:
         
         #controllo su eventuali parole vuote
-        if parola != "":
+        if parola != '':
             
             #aggiorno il counter delle parole solamente quando trovo una parola effettiva e non uno spazio vuoto
-            conteggio_parole = conteggio_parole +1
+            conteggio_parole = conteggio_parole + 1
             
             # con il metodo append(applicabile alle sole liste) costruisco una lista composta da tutte le parole "buone" e poi ne calcolo la lunghezza
             lista_parole.append(parola)       
@@ -139,7 +137,7 @@ for parola in parole_da_cambiare:
     testo_nuovo = testo_nuovo.replace(parola, "PYTHON")
 
 
-print(f'RISULTATO PUNTO 4: \n {testo_nuovo}')
+print(f'\nRISULTATO PUNTO 4: \n {testo_nuovo}')
 
 
 
@@ -264,7 +262,7 @@ strofa = ''
 costruttore_strofa = []
 
 #inizializzo questa lista per fare in modo di "pulire" le parole dai caratteri di punteggiatura a loro appaiate
-lista_punteggiatura = [',',';','.',';','?','!']
+lista_punteggiatura = [',',';','.',';','?',':','!']
 
 #lista vuota da popolare con i 4 insiemi (sets) composti da tutte le parole non ripetute
 #di ciascuna strofa del testo

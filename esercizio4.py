@@ -382,7 +382,7 @@ def file_json():
 def lettura_json():
     '''Gestisce la lettura di un file json'''
     
-    with open ('rubrica_file.json','r') as read_file:
+    with open ('rubrica.json','r') as read_file:
         rubrica = json.load(read_file)
 
     print(f'Il contenuto della rubrica è il seguente: {rubrica}')      
