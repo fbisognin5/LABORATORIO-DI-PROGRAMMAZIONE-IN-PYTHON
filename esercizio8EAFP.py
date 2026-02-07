@@ -275,14 +275,14 @@ def organizzazione_gioco():
         lista_progressi.append('_')
 
     #introduzione grafica al gioco dell' impiccato
-    print("   IL GIOCO DELL' IMPICCATO   ")
+    print("\n   IL GIOCO DELL' IMPICCATO   ")
     print('\n   REGOLE   ')
-    print('\nUn utente diverso dal giocatore ha scritto un file .json con delle parole a sua scelta, in numero come in significato. ')
-    print('\nIl giocatore avrà 6 vite, cioè 6 occasioni per indovinare la parola segreta, scelta casualmente dalla lista di cui sopra. ')
-    print('\nIl giocatore potrà tentare di indovinare una lettera alla volta. ')
-    print('\nLe lettere "a" e "à" sono considerate diverse, così così come tutti i caratteri accentati con quelli non accentati. ')
-    print('\nLa gestione di eventuali errori sarà gestita automaticamente e interamente dal programma. ')
-    print('\nIl giocatore potrà visualizzare a schermo i progressi relativi al gioco e alle vite rimanenti. ')
+    print('Un utente diverso dal giocatore ha scritto un file .json con delle parole a sua scelta, in numero come in significato. ')
+    print('Il giocatore avrà 6 vite, cioè 6 occasioni per indovinare la parola segreta, scelta casualmente dalla lista di cui sopra. ')
+    print('Il giocatore potrà tentare di indovinare una lettera alla volta. ')
+    print('Le lettere "a" e "à" sono considerate diverse, così così come tutti i caratteri accentati con quelli non accentati. ')
+    print('La gestione di eventuali errori sarà gestita automaticamente e interamente dal programma. ')
+    print('Il giocatore potrà visualizzare a schermo i progressi relativi al gioco e alle vite rimanenti. ')
     print('\nBuona fortuna!' )
 
     #inizializzo la variabile alfabeto che mi servirà all' interno del ciclo while
@@ -342,7 +342,7 @@ def organizzazione_gioco():
 
             if mossa in soluzione:
 
-                print(f'\nBingo! La lettera {mossa} è presente nella parola da indovinare.')
+                print(f'Bingo! La lettera {mossa} è presente nella parola da indovinare.')
 
                 #aggiorno la lista di lettere che ho già indovinato
                 lettere_indovinate.append(mossa)
@@ -357,7 +357,7 @@ def organizzazione_gioco():
                         lista_progressi[i] = mossa
 
             else: 
-                print(f'\nSpiacente! La lettera {mossa} non compare tra le lettere della soluzione.')
+                print(f'Spiacente! La lettera {mossa} non compare tra le lettere della soluzione.')
 
                 #aggiorno la lista delle lettere sbagliate
                 lettere_errate.append(mossa)
@@ -372,12 +372,12 @@ def organizzazione_gioco():
         #gestisco l'errore che eventualmente si presenta non scrivendo nulla prima di inviare
         except IndexError:
             
-            print('\nNon hai scritto nulla! Riprovare per continuare il gioco. ')
+            print('Non hai scritto nulla! Riprovare per continuare il gioco. ')
 
 
         #gestisco gli errori che si presentano, una volta generati da raise per i motivi scritti sopra
         except ValueError as v_e:
-            print(f'\nAttenzione! {v_e}')
+            print(f'Attenzione! {v_e}')
 
             if "è sbagliata!" in str(v_e):
                 tentativi -= 1
@@ -399,7 +399,7 @@ def main():
         organizzazione_gioco()
     
     except Exception as ex:
-        print(f'\nSi è verificato il seguente errore critico : "{ex}". Impossibile avviare la partita')
+        print(f'Si è verificato il seguente errore critico : "{ex}". Impossibile avviare la partita')
 
 
 main()
