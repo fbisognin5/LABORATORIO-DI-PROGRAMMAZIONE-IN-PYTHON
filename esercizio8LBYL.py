@@ -1,5 +1,5 @@
 import os
-#importo il modulo os per far interagire l'interprete con il sistema operativo del ocmputer
+#importo il modulo os per far interagire l'interprete con il sistema operativo del computer
 #ho dovuto importarlo dopo ricerche su internet perchè non riuscivo ad eseguire il controllo 
 #sull' esistenza del file .json mediante l'approccio LBYL
 import json
@@ -289,15 +289,15 @@ def organizzazione_gioco():
         lista_progressi.append('_')
 
     #introduzione grafica al gioco dell' impiccato
-    print("   IL GIOCO DELL' IMPICCATO   ")
+    print("\n   IL GIOCO DELL' IMPICCATO   ")
     print('\n   REGOLE   ')
-    print('\nUn utente diverso dal giocatore ha scritto un file .json con delle parole a sua scelta, in numero come in significato. ')
-    print('\nIl giocatore avrà 6 vite, cioè 6 occasioni per indovinare la parola segreta, scelta casualmente dalla lista di cui sopra. ')
-    print('\nIl giocatore potrà tentare di indovinare una lettera alla volta. ')
-    print('\nLe lettere "a" e "à" sono considerate diverse, così così come tutti i caratteri accentati con quelli non accentati. ')
-    print('\nLa gestione di eventuali errori sarà gestita automaticamente e interamente dal programma. ')
-    print('\nIl giocatore potrà visualizzare a schermo i progressi relativi al gioco e alle vite rimanenti. ')
-    print('\nBuona fortuna!' )
+    print('Un utente diverso dal giocatore ha scritto un file .json con delle parole a sua scelta, in numero come in significato. ')
+    print('Il giocatore avrà 6 vite, cioè 6 occasioni per indovinare la parola segreta, scelta casualmente dalla lista di cui sopra. ')
+    print('Il giocatore potrà tentare di indovinare una lettera alla volta. ')
+    print('Le lettere "a" e "à" sono considerate diverse, così così come tutti i caratteri accentati con quelli non accentati. ')
+    print('La gestione di eventuali errori sarà gestita automaticamente e interamente dal programma. ')
+    print('Il giocatore potrà visualizzare a schermo i progressi relativi al gioco e alle vite rimanenti. ')
+    print('Buona fortuna!' )
 
     #inizializzo la variabile alfabeto che mi servirà all' interno del ciclo while
     alfabeto = 'abcdefghijklmnopqrstuvwxyzàèéòù'
@@ -324,7 +324,7 @@ def organizzazione_gioco():
 
         if mossa == '':
             
-            print('\nErrore! Non è stata digitata alcuna lettera!')
+            print('Errore! Non è stata digitata alcuna lettera!')
             #in questo caso utilizzo continue cosi da non proseguire con i successivi controlli,
             #ma far ripartire il codice da zero, quindi ad esempio senza togliere vite ingiustamente
             continue
@@ -354,7 +354,7 @@ def organizzazione_gioco():
         #controlliamo se la lettera inserita è gia stata inserita
         if mossa in lettere_errate or mossa in lettere_indovinate:
 
-            print(f'\nSpiacente! "{mossa}" è già stata inserita in un turno precedente')
+            print(f'Spiacente! "{mossa}" è già stata inserita in un turno precedente')
 
             continue
 
@@ -362,7 +362,7 @@ def organizzazione_gioco():
 
         if mossa in soluzione:
 
-            print(f'\nBingo! La lettera {mossa} è presente nella parola da indovinare.')
+            print(f'Bingo! La lettera {mossa} è presente nella parola da indovinare.')
 
             #aggiorno la lista di lettere che ho già indovinato
             lettere_indovinate.append(mossa)
@@ -377,7 +377,7 @@ def organizzazione_gioco():
                     lista_progressi[i] = mossa
 
         else: 
-            print(f'\nSpiacente! La lettera {mossa} non compare tra le lettere della soluzione.')
+            print(f'Spiacente! La lettera {mossa} non compare tra le lettere della soluzione.')
 
             #aggiorno la lista delle lettere sbagliate
             lettere_errate.append(mossa)
@@ -407,7 +407,7 @@ def main():
     if successo_creazione is True:
         organizzazione_gioco()
     else:
-        print("\nIl gioco non può partire perché la configurazione è fallita.")
+        print("Il gioco non può partire perché la configurazione è fallita.")
 
 main()
 
